@@ -93,9 +93,58 @@ Remember, you should not attach flex.settings.js, flex will do it automatically.
 
 ## MODULES, EXTERNAL and ASYNCHRONOUS
 
-**MODULES** – is a list of your modules, which are created within flex-pattern. To attach such module, you should register it in flex.registry.modules.js and use module name instead url of module.
+**MODULES** – is a list of your modules, which are created within flex-pattern. To attach such module, you should register it in _flex.registry.modules.js_ and use module name instead url of module.
 
-**EXTERNAL** – a list of any JS or CSS files, which should be included into project. Loading of external resources will start only after all modules (list MODULES) are loaded and initialized.
+In _flex.settings.js_ file you just define name of necessary module:
+
+                        MODULES         : [
+                            //List of modules, which should be attached
+                            'flex.html',
+                            'flex.css.events',
+                            'flex.ui.window.resize',
+                            'flex.ui.window.move',
+                            'flex.ui.window.focus'
+                        ],
+
+And as was said before, your module should be registered in _flex.registry.modules.js_
+
+    (function() {
+        "use strict";
+        if (typeof flex !== 'undefined') {
+            //Declaration of modules
+            flex.libraries = {
+                events  : {  source: 'KERNEL::flex.events.js'  },
+                html    : {  source: 'KERNEL::flex.html.js'    },
+                css     : {
+                    animation   : {  source: 'KERNEL::flex.css.animation.js' },
+                    events      : {  source: 'KERNEL::flex.css.events.js'    },
+                },
+                ui      : {
+                    window      : {
+                        move    : {  source: 'KERNEL::flex.ui.window.move.js'    },
+                        resize  : {  source: 'KERNEL::flex.ui.window.resize.js'  },
+                        focus   : {  source: 'KERNEL::flex.ui.window.focus.js'   },
+                        maximize: {  source: 'KERNEL::flex.ui.window.maximize.js'},
+                    },
+                    templates   : {  source: 'KERNEL::flex.ui.templates.js'    },
+                    scrollbox   : {  source: 'KERNEL::flex.ui.scrollbox.js'    },
+                    itemsbox    : {  source: 'KERNEL::flex.ui.itemsbox.js'     },
+                    areaswitcher: {  source: 'KERNEL::flex.ui.areaswitcher.js' },
+                    areascroller: {  source: 'KERNEL::flex.ui.areascroller.js' },
+                    arearesizer : {  source: 'KERNEL::flex.ui.arearesizer.js'  },
+                },
+                presentation: {  source: 'program/presentation.js' },
+            };
+        }
+    }());
+
+**EXTERNAL** – a list of any JS or CSS files, which should be included into project. Loading of external resources will start only after all modules (list MODULES) are loaded and initialized. To define some external resource you should use url like bellow:
+
+                        EXTERNAL        : [
+                            //List of external resources
+                            { url: '/resources/some_resource.css'  },
+                            { url: '/resources/some_resource.js'   },
+                        ],
 
 **ASYNCHRONOUS** – it’s list of any external resources (like EXTERNAL), but this group of resources will be load in parallel with flex modules. Also you can define several bundles of resources and resolve dependencies between resources.
 
