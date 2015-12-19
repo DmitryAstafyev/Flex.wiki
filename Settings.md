@@ -202,6 +202,6 @@ In most cases first will be onFlexLoad and second onPageLoad.
 
 ## Section: [settings].
 
-In this section you can change some flex settings. Most important of it is: [_boolean_] **CHECK_PATHS_IN_CSS**. Flex cache all resources (only if you didn't deny it). If you attach some .css within <LINK> such urls in CSS like "../images/image.png" will be valid. But during next loading flex will not attach this resource within <LINK>; flex will mount CSS within <STYLE> and such urls like it "../images/image.png" will not be valid. 
+In this section you can change some flex settings. Most important of it is: [_boolean_] **CHECK_PATHS_IN_CSS**. Flex cache all resources (only if you didn't deny it). If you attach some .css within <LINK> such urls in CSS like "../images/image.png" will be valid. But during next loading flex will not attach this resource within &lt;LINK&gt;; flex will mount CSS within &lt;STYLE&gt; and such urls like it "../images/image.png" will not be valid. 
 
 You can easy solve this problem, just allow flex correct urls (set **CHECK_PATHS_IN_CSS** to **true**). In this case all urls will be convert from "../images/image.png" to "http://domain.com/images/image.png".
