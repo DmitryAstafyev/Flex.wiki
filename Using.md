@@ -91,7 +91,7 @@ To configure flex, you should attach settings file: _flex.settings.js_. Use next
 
 Remember, you should not attach flex.settings.js, flex will do it automatically. Just place this file in same folder as flex.
 
-## MODULES, EXTERNAL and ASYNCHRONOUS
+## Section: [resources]. MODULES, EXTERNAL and ASYNCHRONOUS
 
 **MODULES** – is a list of your modules, which are created within flex-pattern. To attach such module, you should register it in _flex.registry.modules.js_ and use module name instead url of module.
 
@@ -202,4 +202,26 @@ In this example, resource _highcharts-more.js_ will be loaded only after resourc
                         ],
 
 
-Because _highcharts.js_ will require _jquery.js_ in any case. 
+Because _highcharts.js_ will require _jquery.js_ in any case.
+
+## Section: [paths]. 
+
+You can define two paths:
+
+* **CORE** - this is path to modules, which were created within flex-pattern. If your modules in same folder as flex.core.js, you should not define this path.
+* **ATTACH** - this is path to modules, which were created within short-flex-pattern. You can read about it bellow.
+
+## Section: [events].
+
+In this section you can define handles for start-flex events.
+ 
+* **onFlexLoad** - fired when flex finish loading of modules (list MODULES), loading of external resources (list EXTERNAL) and loading of all bundles of external resources (list ASYNCHRONOUS).
+* **onPageLoad** - fired when page and all resources on page are loaded.
+
+In most cases first will be onFlexLoad and second onPageLoad.
+
+## Section: [settings].
+
+In this section you can change some flex settings. Most important of it is: [_boolean_] **CHECK_PATHS_IN_CSS**. Flex cache all resources (only if you didn't deny it). If you attach some .css within <LINK> such urls in CSS like "../images/image.png" will be valid. But during next loading flex will not attach this resource within <LINK>; flex will mount CSS within <STYLE> and such urls like it "../images/image.png" will not be valid. 
+
+You can easy solve this problem, just allow flex correct urls (set **CHECK_PATHS_IN_CSS** to **true**). In this case all urls will be convert from "../images/image.png" to "http://domain.com/images/image.png".
