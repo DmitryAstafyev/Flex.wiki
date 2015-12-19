@@ -148,3 +148,47 @@ And as was said before, your module should be registered in _flex.registry.modul
 
 **ASYNCHRONOUS** – it’s list of any external resources (like EXTERNAL), but this group of resources will be load in parallel with flex modules. Also you can define several bundles of resources and resolve dependencies between resources.
 
+Each bundle is a collection of resources:
+
+                        ASYNCHRONOUS    : [
+                            //Bundle A
+                            {
+                                resources: [
+                                    { url: 'resource_a_0.js' },
+                                    { url: 'resource_a_1.js' },
+                                ],
+                                storage : false,
+                                finish  : function(){
+                                     //You can do something after all resources of bundle are loaded
+                                }
+                            },
+                            //Bundle B
+                            {
+                                resources: [
+                                    { url: 'resource_b_0.js' },
+                                    { url: 'resource_b_1.js' },
+                                ],
+                                storage : false,
+                                finish  : function(){
+                                     //You can do something after all resources of bundle are loaded
+                                }
+                            },
+                        ],
+
+All bundles will start to loading as soon as it's possible. As usual it's immediately after flex's core is loaded.
+
+In addition, you can easy manage dependencies between resources in bundle. Just use directive "after" to do it.
+
+                        ASYNCHRONOUS    : [
+                            {
+                                resources: [
+                                    { url: '/external/jquery.js' },
+                                    { url: '/external/highcharts.js', after: ['/external/jquery.js'] },
+                                    { url: '/external/highcharts-more.js', after: ['/external/jquery.js', '/external/highcharts.js'] },
+                                ],
+                                storage : false,
+                                finish  : null
+                            }
+                        ],
+
+In this example, resource highcharts-more.js will be loaded only after resources highcharts.js and jquery.js are loaded and ready.
