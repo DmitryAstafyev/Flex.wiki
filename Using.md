@@ -185,10 +185,21 @@ In addition, you can easy manage dependencies between resources in bundle. Just 
                                     { url: '/external/jquery.js' },
                                     { url: '/external/highcharts.js', after: ['/external/jquery.js'] },
                                     { url: '/external/highcharts-more.js', after: ['/external/jquery.js', '/external/highcharts.js'] },
-                                ],
-                                storage : false,
-                                finish  : null
+                                ]
                             }
                         ],
 
-In this example, resource highcharts-more.js will be loaded only after resources highcharts.js and jquery.js are loaded and ready.
+In this example, resource _highcharts-more.js_ will be loaded only after resources _highcharts.js_ and _jquery.js_ are loaded and ready. As you understand we can do definition shorter.
+
+                        ASYNCHRONOUS    : [
+                            {
+                                resources: [
+                                    { url: '/external/jquery.js' },
+                                    { url: '/external/highcharts.js', after: ['/external/jquery.js'] },
+                                    { url: '/external/highcharts-more.js', after: ['/external/highcharts.js'] },
+                                ]
+                            }
+                        ],
+
+
+Because _highcharts.js_ will requare _jquery.js_ in any case. 
