@@ -93,9 +93,9 @@ Remember, you should not attach flex.settings.js, flex will do it automatically.
 
 ## MODULES, EXTERNAL and ASYNCHRONOUS
 
-**MODULES **– is a list of your modules, which are created within flex-pattern. To attach such module, you should register it in flex.registry.modules.js and use module name instead url of module.
+**MODULES** – is a list of your modules, which are created within flex-pattern. To attach such module, you should register it in flex.registry.modules.js and use module name instead url of module.
 
-**EXTERNAL **– a list of any JS or CSS files, which should be included into project. Loading of external resources will start only after all modules (list MODULES) are loaded and initialized.
+**EXTERNAL** – a list of any JS or CSS files, which should be included into project. Loading of external resources will start only after all modules (list MODULES) are loaded and initialized.
 
-**ASYNCHRONOUS **– it’s list of any external resources (like EXTERNAL), but this group of resources will be load in parallel with flex modules. Also you can define several bundles of resources and resolve dependencies between resources.
+**ASYNCHRONOUS** – it’s list of any external resources (like EXTERNAL), but this group of resources will be load in parallel with flex modules. Also you can define several bundles of resources and resolve dependencies between resources.
 
