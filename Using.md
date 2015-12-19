@@ -202,4 +202,4 @@ In this example, resource _highcharts-more.js_ will be loaded only after resourc
                         ],
 
 
-Because _highcharts.js_ will requare _jquery.js_ in any case. 
+Because _highcharts.js_ will require _jquery.js_ in any case. 
