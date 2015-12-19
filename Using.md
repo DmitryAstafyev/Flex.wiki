@@ -1,0 +1,92 @@
+# Files
+
+Core of flex is in _flex.core.js_. This is file will be enough to use flex with default settings. 
+
+In addition, you can add three next files:
+* _flex.settgings.js_ – settings of your instance of flex
+* _flex.registry.modules.js_ – list of all modules from your project. Pay your attention, it’s list of all modules from project, not list of modules, which are used on some page.
+
+Pay your attention, **you should not attach _flex.settings.js_ and _flex.registry.modules.js_**, flex will do it automatically. Just place files in same folder as flex.core.js.
+
+Also and _flex.settings.js_, and _flex.registry.modules.js_ never will be cached, because information in these files can be critical for work of flex.
+
+# Attaching
+
+Use standard way.
+
+`<script type="text/javascript" src="/kernel/flex.core.js"></script>`
+
+It doesn’t matter where you will attach flex.core.js: in HEAD or BODY. But I believe that HEAD will be better, because flex does a lot of background works at start and if you have a lot of modules in your project, flex will prepare it during page is loading.
+
+# Settings
+
+To configure flex, you should attach settings file: _flex.settings.js_. Use next pattern (you can find it in repository too):
+
+    (function () {
+        "use strict";
+        var init = function () {
+                flex.init({
+                    resources: {
+                        MODULES         : [
+                            //List of modules, which should be attached
+                            'flex.presentation'
+                        ],
+                        EXTERNAL        : [
+                            //List of external resources
+                            { url: '/resources/some_resource.css'  },
+                            { url: '/resources/some_resource.js'  },
+                        ],
+                        ASYNCHRONOUS    : [
+                            //Bundles of external resources
+                            {
+                                resources: [
+                                    { url: 'http://ajax.googleapis.com/ajax/libs/jquery/1.8.2/jquery.min.js' },
+                                    { url: '/program/highcharts/highcharts.js' },
+                                ],
+                                //Cache resources of bundle or not
+                                storage : false,
+                                finish  : function(){
+                                     //You can do something after all resources of bundle are loaded
+                                }
+                            }
+                        ],
+                        //Cache resources or not
+                        USE_STORAGED    : true,
+                    },
+                    paths   : {
+                        //Path to flex modules folder. You should define this path only if your flex modules aren't in same folder as flex.core.js
+                        CORE    : '/kernel',
+                        //Default path to your modules (libraries) if you are using flex in "short module definition" mode. Read about it bellow
+                        ATTACH  : '/app'
+                    },
+                    //Load events
+                    events  : {
+                        onFlexLoad: function () {
+                            //Fired when flex load all resources and done all other work
+                        },
+                        onPageLoad: function () {
+                            //Fired when page are loaded and rendered 
+                        }
+                    },
+                    //Settings of flex
+                    settings: {
+                        //Flex will parse your CSS files and restore all path, which defined as "../folder/image.png" to full ulr, like "http://domain.com/images/folder/image.png". This option should be activated if your CSS has such not-full paths and you want to use cache.
+                        CHECK_PATHS_IN_CSS : true
+                    },
+                    //Settings of logs
+                    logs: {
+                        SHOW: ['CRITICAL', 'LOGICAL', 'WARNING', 'NOTIFICATION', 'LOGS', 'KERNEL_LOGS']
+                    }
+                });
+            },
+            start = function () {
+                if (typeof flex !== 'undefined') {
+                    init();
+                } else {
+                    setTimeout(start, 50);
+                }
+            };
+        start();
+    }());
+
+Remember, you should not attach flex.settings.js, flex will do it automatically. Just place this file in same folder as flex.
