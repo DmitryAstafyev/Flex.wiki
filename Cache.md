@@ -153,3 +153,69 @@ To get control on modules, you should define your hashes in module registry.
             };
         }
     }());
+
+## Global control
+
+Flex will reset whole cache in two cases:
+
+* some cache's event is fired;
+* global hash is changed;
+
+In flex.settings.js you can define section with cache's events.
+
+    (function () {
+        "use strict";
+        var init = function () {
+                flex.init({
+                    resources: {
+                        MODULES         : [
+                            //List of modules
+                        ],
+                        EXTERNAL        : [
+                            //List of external resources
+                        ],
+                        ASYNCHRONOUS    : [
+                            {
+                                resources: [
+                                    //List of resources in bundle
+                                ],
+                                storage : false,
+                                finish  : null
+                            }
+                        ],
+                        USE_STORAGED    : true,
+                    },
+                    cache       : {
+                        reset   : {
+                            //Reset whole cache if some new resource detected
+                            ON_NEW_MODULE       : true ,
+                            //Reset whole cache if some resource is updated
+                            ON_UPDATED_MODULE   : false ,
+                            //Reset whole cache if some new resource detected
+                            ON_NEW_RESOURCE     : false ,
+                            //Reset whole cache if some resource is updated
+                            ON_UPDATED_RESOURCE : false ,
+                            //Reset whole cache if some critical error was
+                            ON_CRITICAL_ERROR   : true ,
+                        }
+                    },
+
+                });
+            },
+            start = function () {
+                if (typeof flex !== 'undefined') {
+                    init();
+                } else {
+                    setTimeout(start, 50);
+                }
+            };
+        start();
+    }());
+
+For example, with [**ON_NEW_MODULE**] in true, flex will clear whole cache if detect new module. 
+
+And to have global control on cache, you can use parameter [**flexhash**]:
+
+`<script type="text/javascript" src="/kernel/flex.core.js?flexhash=134"></script>`
+
+If flex detects new value of [**flexhash**], flex will reset whole cache and reload all resources.
