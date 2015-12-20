@@ -205,3 +205,63 @@ In most cases first will be onFlexLoad and second onPageLoad.
 In this section you can change some flex settings. Most important of it is: [_boolean_] **CHECK_PATHS_IN_CSS**. Flex cache all resources (only if you didn't deny it). If you attach some .css within <LINK> such urls in CSS like "../images/image.png" will be valid. But during next loading flex will not attach this resource within &lt;LINK&gt;; flex will mount CSS within &lt;STYLE&gt; and such urls like it "../images/image.png" will not be valid. 
 
 You can easy solve this problem, just allow flex correct urls (set **CHECK_PATHS_IN_CSS** to **true**). In this case all urls will be convert from "../images/image.png" to "http://domain.com/images/image.png".
+
+## Section: [logs].
+
+In logs section you can setup types of message, which will be shown in browser's console. 
+
+                    logs: {
+                        SHOW: ['CRITICAL', 'LOGICAL', 'WARNING', 'NOTIFICATION', 'LOGS', 'KERNEL_LOGS']
+                    }
+
+## Where is full list of settings with defailt values?
+
+You open flex.core.js and find next block of code (it's at the begining of file)
+
+        config = {
+            defaults : {
+                resources   :{
+                    USE_STORAGED    : { type: 'boolean',    value: true },
+                    MODULES         : { type: 'array',      value: []   },
+                    EXTERNAL        : { type: 'array',      value: []   },
+                    ASYNCHRONOUS    : { type: 'array',      value: []   }
+                },
+                paths       : {
+                    CORE    : {
+                        type    : 'string',
+                        value   : function () {
+                            var url     = '',
+                                script  = document.querySelector('script[src*="' + options.files.CORE + '"]');
+                            if (script !== null) {
+                                url = system.url.parse(script.src.toLowerCase());
+                                url = url.path;
+                            }
+                            return url;
+                        }
+                    },
+                    ATTACH  : { type: 'string',     value: '/app'       },
+                },
+                events      : {
+                    onFlexLoad      : { type: 'function',   value: null         },
+                    onPageLoad      : { type: 'function',   value: null         },
+                },
+                settings    : {
+                    CHECK_PATHS_IN_CSS      : { type: 'boolean',    value: false        },
+                    ATTACH_PATH_SIGNATURE   : { type: 'string',     value: 'PATH::'     },
+                    KERNEL_PATH_SIGNATURE   : { type: 'string',     value: 'KERNEL::'   },
+                },
+                cache       : {
+                    reset   : {
+                        ON_NEW_MODULE       : { type: 'boolean', value: true },
+                        ON_UPDATED_MODULE   : { type: 'boolean', value: false },
+                        ON_NEW_RESOURCE     : { type: 'boolean', value: false },
+                        ON_UPDATED_RESOURCE : { type: 'boolean', value: false },
+                        ON_CRITICAL_ERROR   : { type: 'boolean', value: true },
+                    }
+                },
+                logs    : {
+                    SHOW: { type: 'array', value: ['CRITICAL', 'LOGICAL', 'WARNING'] }
+                }
+            },
+
+As you can see, it's clear and transparent. You can see and default value and type of some config field.
