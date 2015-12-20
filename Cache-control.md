@@ -8,7 +8,6 @@ Types of control
 * automatic
 * manual
 * global
-* mixed
 
 ## Automatic control
 
