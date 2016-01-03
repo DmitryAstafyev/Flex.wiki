@@ -7,8 +7,8 @@ To create standard module, you should create JS file with next template:
 
     _append({
         //Name of your module - alias
-        name            : 'my_module',
-        require         : [
+        name        : 'my_module',
+        require     : [
         //List of references of your module (will be loaded before this module)
             { url: 'PATH::my_module_1.js' },
             { url: 'PATH::my_module_2.js' },
@@ -24,6 +24,22 @@ To create standard module, you should create JS file with next template:
                 my_module_1 = flex.libraries.my_module_1.create(),
                 my_module_2 = flex.libraries.my_module_2.create(),
                 my_method   = null;
+            my_method = function(){
+                //Do somthing
+            };
+            return {
+                my_method : my_method 
+            };
+        },
+    });
+
+Minimal definition 
+
+    _append({
+        //Name of your module - alias
+        name    : 'my_module',
+        module  : function () { 
+            var my_method   = null;
             my_method = function(){
                 //Do somthing
             };
