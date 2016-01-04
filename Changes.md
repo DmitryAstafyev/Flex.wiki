@@ -60,3 +60,100 @@ Now in some other module you can use your [nodes] module
                     flex.libraries.nodes();
                 },
             });
+
+Flex allow use “changes” to make code simple and clear. You can attach actions to types of data:
+
+* nodes,
+* arrays,
+* objects,
+* strings,
+* numbers
+
+Let’s modify our module [node] and add definition for type [node].
+
+        //Create your class of module
+        var protofunction       = function () { };
+        protofunction.prototype = function () {
+            var methods = null,
+                attach  = null;
+            methods = {
+                attr : function(node, name, value){
+                    if (node.setAttribute && name){
+                         if (value){
+                             node.setAttribute(name, value);
+                         } else {
+                             return node.getAttribute(name);
+                         }
+                    }
+                    return null;
+                }
+            };
+            //Attach changes  
+            (function(){
+                //For single node 
+                flex.callers.define.node(
+                   //Define namespace of change
+                   'attr',
+                   //Define handle
+                   function (name, value) {
+                        return methods.attr(this.target, name, value);
+                   }
+                );
+                //For several nodes 
+                flex.callers.define.nodes(
+                   //Define namespace of change
+                   'attr',
+                   //Define handle
+                   function (name, value) {
+                        Array.prototype.forEach.call(this.target, function (target) {
+                            result.push(methods.attr(target, name, value));
+                        });
+                        return results;
+                   }
+                );
+            }());
+            return {
+                attr : methods.attr 
+            };
+        };
+        //Attach module to flex modules controller
+        flex.modules.attach({
+            //Name of your module
+            name            : 'nodes',
+            //Link to your module's class
+            protofunction   : protofunction,
+        });
+
+And now we can you module [nodes] by other way:
+
+            //Create your class of module
+            var protofunction       = function () { };
+            protofunction.prototype = function () {
+                var //Link to module
+                    nodes   = flex.libraries.nodes.create(),
+                    //Variables
+                    methods = null;
+                methods = {
+                    init : function(){
+                        var value = null;
+                        //Set attribute
+                        _node('#some_node_id').nodes.attr('data-my-attr', 'nothing');                     
+                        //Read attribute
+                        value = _node('#some_node_id').nodes.attr('data-my-attr');
+                        //Or we can change attr of several nodes
+                        _nodes('a').nodes.attr('href', '#');
+                    }
+                };
+                return {
+                    init : methods.init
+                };
+            };
+            //Attach module to flex modules controller
+            flex.modules.attach({
+                name            : 'other_module',
+                protofunction   : protofunction,
+                reference       : function () {
+                    //Define reference
+                    flex.libraries.nodes();
+                },
+            });
