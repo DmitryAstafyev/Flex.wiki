@@ -103,11 +103,7 @@ Minimal definition
             //Create your class of module
             var protofunction       = function () { };
             protofunction.prototype = function () {
-                var //All your modules will be placed in object [flex.libraries].
-                    //To get them you can call method [create], which will be attached automatically
-                    html            = flex.libraries.html.create(),
-                    events          = flex.libraries.events.create(),
-                    //Variables
+                var //Variables
                     methods         = null;
                 methods = {
                     init : function(){
