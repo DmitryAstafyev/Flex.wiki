@@ -93,7 +93,7 @@ Let’s modify our module [node] and add definition for type [node].
                 //For single node 
                 flex.callers.define.node(
                    //Define namespace of change
-                   'attr',
+                   'nodes.attr',
                    //Define handle
                    function (name, value) {
                         return methods.attr(this.target, name, value);
@@ -102,7 +102,7 @@ Let’s modify our module [node] and add definition for type [node].
                 //For several nodes 
                 flex.callers.define.nodes(
                    //Define namespace of change
-                   'attr',
+                   'nodes.attr',
                    //Define handle
                    function (name, value) {
                         Array.prototype.forEach.call(this.target, function (target) {
@@ -137,9 +137,9 @@ And now we can you module [nodes] by other way:
                     init : function(){
                         var value = null;
                         //Set attribute
-                        _node('#some_node_id').nodes.attr('data-my-attr', 'nothing');                     
+                        _node('#some_node_id').nodes().attr('data-my-attr', 'nothing');                     
                         //Read attribute
-                        value = _node('#some_node_id').nodes.attr('data-my-attr');
+                        value = _node('#some_node_id').nodes().attr('data-my-attr');
                         //Or we can change attr of several nodes
                         _nodes('a').nodes.attr('href', '#');
                     }
