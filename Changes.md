@@ -141,7 +141,7 @@ And now we can call method [attr] of your module [nodes] by other way:
                         //Read attribute
                         value = _node('#some_node_id').nodes().attr('data-my-attr');
                         //Or we can change attr of several nodes
-                        _nodes('a').nodes.attr('href', '#');
+                        _nodes('a').nodes().attr('href', '#');
                     }
                 };
                 return {
