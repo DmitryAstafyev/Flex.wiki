@@ -61,7 +61,7 @@ Now in some other module you can use your [nodes] module
                 },
             });
 
-Flex allow use “changes” to make code simple and clear. You can attach actions to types of data:
+Flex allows use “changes” to make code simple and clear. You can attach actions to types of data:
 
 * nodes,
 * arrays,
