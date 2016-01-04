@@ -1,6 +1,6 @@
 Let’s create new [module](https://github.com/DmitryAstafyev/Flex/wiki/Modules) with one method, which add new attribute to node or return value of it.
 
-//Create your class of module
+        //Create your class of module
         var protofunction       = function () { };
         protofunction.prototype = function () {
             var methods         = null;
