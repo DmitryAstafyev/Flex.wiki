@@ -48,3 +48,80 @@ Minimal definition
             };
         },
     });
+
+That’s all, you can build your modularity application. But, cache features of [flex] will not be available. 
+
+## Extended module
+To get access to cache features of flex you have to use extended pattern of module.
+
+### First step – create JS file of module
+
+    (function () {
+        "use strict";
+        if (typeof flex !== 'undefined') {
+            //Create your class of module
+            var protofunction       = function () { };
+            protofunction.prototype = function () {
+                var //All your modules will be placed in object [flex.libraries].
+                    //To get them you can call method [create], which will be attached automatically
+                    html            = flex.libraries.html.create(),
+                    events          = flex.libraries.events.create(),
+                    //Variables
+                    methods         = null;
+                methods = {
+                    init : function(){
+                        //Do something
+                    }
+                };
+                return {
+                    init : methods.init
+                };
+            };
+            //Attach module to flex modules controller
+            flex.modules.attach({
+                //Name of your module (you can use namespaces)
+                name            : 'ui.window.focus',
+                //Link to your module's class
+                protofunction   : protofunction,
+                //References to other modules
+                reference       : function () {
+                    //Method [()] will be attached automatically, so to call this module in other module 
+                    //you can use [flex.libraries.ui.window.focus()]
+                    flex.libraries.events   ();
+                    flex.libraries.html     ();
+                },
+                //List of other resources
+                resources: [
+                    { url: 'KERNEL::/css/some.css' }
+                ]
+            });
+        }
+    }());
+
+Minimal definition 
+
+            //Create your class of module
+            var protofunction       = function () { };
+            protofunction.prototype = function () {
+                var //All your modules will be placed in object [flex.libraries].
+                    //To get them you can call method [create], which will be attached automatically
+                    html            = flex.libraries.html.create(),
+                    events          = flex.libraries.events.create(),
+                    //Variables
+                    methods         = null;
+                methods = {
+                    init : function(){
+                        //Do something
+                    }
+                };
+                return {
+                    init : methods.init
+                };
+            };
+            //Attach module to flex modules controller
+            flex.modules.attach({
+                //Name of your module (you can use namespaces)
+                name            : 'ui.window.focus',
+                //Link to your module's class
+                protofunction   : protofunction,
+            });
