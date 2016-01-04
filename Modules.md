@@ -125,3 +125,27 @@ Minimal definition
                 //Link to your module's class
                 protofunction   : protofunction,
             });
+
+### Second step – add module to register 
+
+Next and final step – add your module to register. Open or create file [flex.registry.modules.js] and add your module.
+
+    (function() {
+        "use strict";
+        if (typeof flex !== 'undefined') {
+            flex.libraries = {
+                events  : {  source: 'KERNEL::flex.events.js' },
+                html    : {  source: 'KERNEL::flex.html.js'   },
+                ui      : {
+                    window      : {
+                        move    : {  source: 'KERNEL::flex.ui.window.move.js'    },
+                        resize  : {  source: 'KERNEL::flex.ui.window.resize.js'  },
+                        //Your new module
+                        focus   : {  source: 'KERNEL::flex.ui.window.focus.js'   },
+                    },
+                },
+            };
+        }
+    }());
+
+Now you have control on cache of this module. Read more [here](https://github.com/DmitryAstafyev/Flex/wiki/Cache-control).
