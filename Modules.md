@@ -1,6 +1,6 @@
 You have two ways to create module within flex:
-* Standard module;
-* Extended module.
+* Standard module (no cache features);
+* Extended module (autocache, manual cache)
 
 ## Standard module
 To create standard module, you should create JS file with next template:
