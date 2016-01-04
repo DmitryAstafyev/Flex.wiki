@@ -124,7 +124,7 @@ Let’s modify our module [node] and add definition for type [node].
             protofunction   : protofunction,
         });
 
-And now we can change your module [nodes] by other way:
+And now we can call method [attr] of your module [nodes] by other way:
 
             //Create your class of module
             var protofunction       = function () { };
