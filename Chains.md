@@ -61,7 +61,7 @@ Now in some other module you can use your [nodes] module
                 },
             });
 
-Flex allows use “changes” to make code simple and clear. You can attach actions to types of data:
+Flex allows use “chains” to make code simple and clear. You can attach actions to types of data:
 
 * nodes,
 * arrays,
@@ -88,11 +88,11 @@ Let’s modify our module [node] and add definition for type [node].
                     return null;
                 }
             };
-            //Attach changes  
+            //Attach chains  
             (function(){
                 //For single node 
                 flex.callers.define.node(
-                   //Define namespace of change
+                   //Define namespace of chain
                    'nodes.attr',
                    //Define handle
                    function (name, value) {
@@ -101,7 +101,7 @@ Let’s modify our module [node] and add definition for type [node].
                 );
                 //For several nodes 
                 flex.callers.define.nodes(
-                   //Define namespace of change
+                   //Define namespace of chain
                    'nodes.attr',
                    //Define handle
                    function (name, value) {
