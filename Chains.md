@@ -63,8 +63,8 @@ Now in some other module you can use your [nodes] module
 
 Flex allows use “chains” to make code simple and clear. You can attach actions to types of data:
 
-* nodes   (alias: _node,   _nodes   ),
-* arrays  (alias: _array,  _arrays  ),
+* nodes (alias: _node, _nodes   ),
+* arrays (alias: _array, _arrays  ),
 * objects (alias: _object, _objects ),
 * strings (alias: _string, _strings ),
 * numbers (alias: _number, _numbers )
@@ -168,3 +168,25 @@ You just use chain:
                 //For several nodes
                 _nodes('a').nodes().attr('data-my-attr', 'nothing');
 
+To define chain you can use next methods:
+
+           //For single node
+           flex.callers.define.node   (..);
+           //For several nodes
+           flex.callers.define.nodes  (..);
+           //For single array  
+           flex.callers.define.array  (..);
+           //For several arrays 
+           flex.callers.define.arrays (..);
+           //For single string 
+           flex.callers.define.string (..);
+           //For several strings 
+           flex.callers.define.strings(..);
+           //For single object 
+           flex.callers.define.object (..);
+           //For several objects
+           flex.callers.define.objects(..);
+           //For single number 
+           flex.callers.define.number (..);
+           //For several numbers
+           flex.callers.define.numbers(..);
