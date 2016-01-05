@@ -63,13 +63,13 @@ Now in some other module you can use your [nodes] module
 
 Flex allows use “chains” to make code simple and clear. You can attach actions to types of data:
 
-* nodes,
-* arrays,
-* objects,
-* strings,
-* numbers
+* nodes   (alias: _node,   _nodes   ),
+* arrays  (alias: _array,  _arrays  ),
+* objects (alias: _object, _objects ),
+* strings (alias: _string, _strings ),
+* numbers (alias: _number, _numbers )
 
-Let’s modify our module [node] and add definition for type [node].
+Let’s modify our module [nodes] and add definition for type [node] and [nodes].
 
         //Create your class of module
         var protofunction       = function () { };
@@ -129,9 +129,7 @@ And now we can call method [attr] of your module [nodes] by other way:
             //Create your class of module
             var protofunction       = function () { };
             protofunction.prototype = function () {
-                var //Link to module
-                    nodes   = flex.libraries.nodes.create(),
-                    //Variables
+                var //Variables
                     methods = null;
                 methods = {
                     init : function(){
@@ -157,3 +155,16 @@ And now we can call method [attr] of your module [nodes] by other way:
                     flex.libraries.nodes();
                 },
             });
+
+As you can see now you should not create module to get access to it:
+
+                var //Link to module
+                    nodes   = flex.libraries.nodes.create();
+
+You just use chain:
+ 
+                //For one single node
+                _node('#some_node_id').nodes().attr('data-my-attr', 'nothing');
+                //For several nodes
+                _nodes('a').nodes().attr('data-my-attr', 'nothing');
+
