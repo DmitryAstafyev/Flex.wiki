@@ -191,7 +191,7 @@ To define chain you can use next methods:
            //For several numbers
            flex.callers.define.numbers(..);
 
-For all callers synax is same:
+For all callers syntax is same:
 
                 flex.callers.define.nodes(
                    //Define namespace of chain
