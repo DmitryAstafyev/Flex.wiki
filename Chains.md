@@ -195,7 +195,7 @@ For all callers syntax is same:
 
                 flex.callers.define.nodes(
                    //Define namespace of chain
-                   //Use can use any parts as you want, for example: 
+                   //Use can use any number of parts as you want, for example: 
                    // > nodes.attr
                    // > nodes.attrs.set
                    // > nodes.attrs.get and etc.
