@@ -190,3 +190,27 @@ To define chain you can use next methods:
            flex.callers.define.number (..);
            //For several numbers
            flex.callers.define.numbers(..);
+
+For all callers synax is same:
+
+                flex.callers.define.nodes(
+                   //Define namespace of chain
+                   //Use can use any parts as you want, for example: nodes.attrs.set or nodes.attrs.get and etc.
+                   'nodes.attr',
+                   //Define handle
+                   function (name, value) {
+                        //Object [this] will have only one property - [target].
+                        //[this.target] can be some value (or object) if it's single call (node, string, object and etc) or
+                        //it will be array for: nodes, strings, objects and etc.
+                        Array.prototype.forEach.call(this.target, function (target) {
+                            result.push(methods.attr(target, name, value));
+                        });
+                        return results;
+                   }
+                );
+                
+                //All parts of chain will be a functions, so to call method of chain you should use next:
+                _node('selector).nodes().attrs(arg);
+                _node('selector).nodes().attrs().get();
+                _node('selector).nodes().attrs().set(arg);
+
