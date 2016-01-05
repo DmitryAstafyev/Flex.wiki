@@ -195,8 +195,8 @@ For all callers syntax is same:
 
                 flex.callers.define.nodes(
                    //Define namespace of chain
-                   //Use can use any parts as you want, for example: nodes.attrs.set or nodes.attrs.get and etc.
-                   'nodes.attr',
+                   //Use can use any parts as you want, for example: nodes.attr or nodes.attrs.set or nodes.attrs.get and etc.
+                   'attr',
                    //Define handle
                    function (name, value) {
                         //Object [this] will have only one property - [target].
@@ -210,6 +210,7 @@ For all callers syntax is same:
                 );
                 
                 //All parts of chain will be a functions, so to call method of chain you should use next:
+                _node('selector).attrs(arg);
                 _node('selector).nodes().attrs(arg);
                 _node('selector).nodes().attrs().get();
                 _node('selector).nodes().attrs().set(arg);
