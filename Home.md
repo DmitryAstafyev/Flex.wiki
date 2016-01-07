@@ -5,4 +5,4 @@ Welcome to the Flex wiki!
 * [Configuration](https://github.com/DmitryAstafyev/Flex/wiki/Configuration)
 * [Cache control](https://github.com/DmitryAstafyev/Flex/wiki/Cache-control)
 * [Modules](https://github.com/DmitryAstafyev/Flex/wiki/Modules)
-* [Changes](https://github.com/DmitryAstafyev/Flex/wiki/Changes)
+* [Chains](https://github.com/DmitryAstafyev/Flex/wiki/Chains)
