@@ -9,7 +9,7 @@ To create standard module, you should create JS file with next template:
         //Name of your module - alias
         name        : 'my_module',
         require     : [
-        //List of references of your module (will be loaded before this module)
+            //List of references of your module (will be loaded before this module)
             { url: 'PATH::my_module_1.js' },
             { url: 'PATH::my_module_2.js' },
             { url: 'kernel/css/short.css' }
@@ -25,7 +25,7 @@ To create standard module, you should create JS file with next template:
                 my_module_2 = flex.libraries.my_module_2.create(),
                 my_method   = null;
             my_method = function(){
-                //Do somthing
+                //Do something
             };
             return {
                 my_method : my_method 
@@ -33,7 +33,7 @@ To create standard module, you should create JS file with next template:
         },
     });
 
-Minimal definition 
+Minimal definition of module
 
     _append({
         //Name of your module - alias
@@ -41,11 +41,36 @@ Minimal definition
         module  : function () { 
             var my_method   = null;
             my_method = function(){
-                //Do somthing
+                //Do something
             };
             return {
                 my_method : my_method 
             };
+        },
+    });
+
+Self-launch module. This module can be used as start-point of application
+
+    _append({
+        //Name of your module - alias
+        name    : 'my_module',
+        require : [
+            //List of references of your module (will be loaded before this module)
+            { url: 'PATH::my_module_1.js' },
+            { url: 'PATH::my_module_2.js' },
+            { url: 'kernel/css/short.css' }
+        ],
+        launch  : function () { 
+            var //All your modules will be placed in object [flex.libraries].
+                //To get them you can call method [create], which will be attached automatically
+                my_module_1 = flex.libraries.my_module_1.create(),
+                my_module_2 = flex.libraries.my_module_2.create(),
+                my_method   = null;
+            my_method = function(){
+                //Do something
+            };
+            my_method();
+            //Pay your attention, here is no RETURN part. Because it isn't clear module.
         },
     });
 
