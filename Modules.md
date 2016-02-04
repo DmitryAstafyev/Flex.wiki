@@ -26,6 +26,8 @@ To create standard module, you should create JS file with next template:
                 my_method   = null;
             my_method = function(){
                 //Do something
+                my_module_1.someMethod();
+                my_module_2.someMethod();
             };
             return {
                 my_method : my_method 
@@ -68,6 +70,8 @@ Self-launch module. This module can be used as start-point of application
                 my_method   = null;
             my_method = function(){
                 //Do something
+                my_module_1.someMethod();
+                my_module_2.someMethod();
             };
             my_method();
             //Pay your attention, here is no RETURN part. Because it isn't clear module.
