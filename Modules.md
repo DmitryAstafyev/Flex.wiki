@@ -1,5 +1,5 @@
 You have two ways to create module within flex:
-* Standard module (no cache features);
+* Standard module (no control of cache features);
 * Extended module (autocache, manual cache)
 
 ## Standard module
