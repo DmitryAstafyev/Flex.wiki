@@ -78,7 +78,7 @@ Self-launch module. This module can be used as start-point of application
         },
     });
 
-That’s all, you can build your modularity application. But, cache features of [flex] will not be available. 
+That’s all, you can build your modularity application. All your modules will be cached, but, management of cache features of [flex] will not be available. 
 
 ## Extended module
 To get access to cache features of flex you have to use extended pattern of module.
